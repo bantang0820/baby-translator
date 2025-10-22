@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝宝需求翻译器 - 懂宝宝的心</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🍼 宝宝需求翻译器</h1>
+            <p class="subtitle">用爱理解宝宝的每一个信号</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 初始输入界面 -->
+            <div id="initial-screen" class="screen active">
+                <div class="welcome-card">
+                    <div class="icon">👶</div>
+                    <h2>宝宝现在怎么了？</h2>
+                    <p class="hint">选择最符合宝宝当前状态的选项</p>
+                    
+                    <!-- 主要问题选项 -->
+                    <div class="main-options">
+                        <div class="option-card" data-type="crying">
+                            <div class="option-icon">😭</div>
+                            <div class="option-title">一直在哭</div>
+                        </div>
+                        
+                        <div class="option-card" data-type="rubbing-eyes">
+                            <div class="option-icon">👀</div>
+                            <div class="option-title">揉眼睛</div>
+                        </div>
+                        
+                        <div class="option-card" data-type="eating-hands">
+                            <div class="option-icon">👶</div>
+                            <div class="option-title">吃手指</div>
+                        </div>
+                        
+                        <div class="option-card" data-type="kicking">
+                            <div class="option-icon">🦵</div>
+                            <div class="option-title">蹬腿扭动</div>
+                        </div>
+                        
+                        <div class="option-card" data-type="spitting-up">
+                            <div class="option-icon">🤮</div>
+                            <div class="option-title">吐奶了</div>
+                        </div>
+                        
+                        <div class="option-card" data-type="refusing-milk">
+                            <div class="option-icon">🍼</div>
+                            <div class="option-title">不肯吃奶</div>
+                        </div>
+                        
+                        <div class="option-card" data-type="hot-sweaty">
+                            <div class="option-icon">💧</div>
+                            <div class="option-title">出汗发热</div>
+                        </div>
+                        
+                        <div class="option-card" data-type="stuffy-nose">
+                            <div class="option-icon">😤</div>
+                            <div class="option-title">鼻塞呼噜</div>
+                        </div>
+                        
+                        <div class="option-card" data-type="scratching">
+                            <div class="option-icon">🤚</div>
+                            <div class="option-title">抓脸抓耳</div>
+                        </div>
+                        
+                        <div class="option-card" data-type="arching-back">
+                            <div class="option-icon">🏹</div>
+                            <div class="option-title">身体打挺</div>
+                        </div>
+                        
+                        <div class="option-card" data-type="clingy">
+                            <div class="option-icon">🤱</div>
+                            <div class="option-title">要抱抱</div>
+                        </div>
+                        
+                        <div class="option-card" data-type="other">
+                            <div class="option-icon">💭</div>
+                            <div class="option-title">其他情况</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 快捷入口 -->
+                    <div class="quick-links">
+                        <a href="#" id="growth-check-link">📊 查看生长发育标准</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 问答界面 -->
+            <div id="question-screen" class="screen">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="question-card">
+                    <div class="question-number">问题 <span id="current-question">1</span>/5</div>
+                    <h2 id="question-text" class="question-text"></h2>
+                    <div id="options-container" class="options-container"></div>
+                    <button id="back-btn" class="btn btn-secondary">上一步</button>
+                </div>
+            </div>
+
+            <!-- 结果界面 -->
+            <div id="result-screen" class="screen">
+                <div class="result-card">
+                    <div class="result-icon">✨</div>
+                    <h2>分析结果</h2>
+                    <div id="result-content" class="result-content">
+                        <div class="result-section">
+                            <h3>🎯 宝宝的需求</h3>
+                            <p id="baby-need" class="result-text"></p>
+                        </div>
+                        <div class="result-section">
+                            <h3>💡 建议方案</h3>
+                            <div id="suggestions" class="suggestions-list"></div>
+                        </div>
+                        <div class="result-section comfort">
+                            <h3>💝 给你的话</h3>
+                            <p id="comfort-text" class="comfort-text"></p>
+                        </div>
+                    </div>
+                    <button id="restart-btn" class="btn btn-primary">重新开始</button>
+                </div>
+            </div>
+
+            <!-- WHO生长发育检查界面 -->
+            <div id="growth-screen" class="screen">
+                <div class="growth-card">
+                    <div class="growth-icon">📊</div>
+                    <h2>宝宝生长发育检查</h2>
+                    <p class="hint">基于WHO儿童生长标准</p>
+                    
+                    <form id="growth-form" class="growth-form">
+                        <div class="form-group">
+                            <label for="baby-gender">宝宝性别</label>
+                            <select id="baby-gender" required>
+                                <option value="">请选择</option>
+                                <option value="boy">男宝</option>
+                                <option value="girl">女宝</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="baby-age-months">月龄</label>
+                            <input type="number" id="baby-age-months" min="0" max="60" placeholder="输入宝宝月龄（0-60个月）" required>
+                            <span class="hint-small">如果不满1个月，输入0</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="baby-weight">体重（kg）</label>
+                            <input type="number" id="baby-weight" step="0.1" min="0" placeholder="例如：6.5" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="baby-height">身高/身长（cm）</label>
+                            <input type="number" id="baby-height" step="0.1" min="0" placeholder="例如：65.5" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">查看分析结果</button>
+                        <button type="button" id="growth-back-btn" class="btn btn-secondary">返回</button>
+                    </form>
+                    
+                    <!-- 生长分析结果 -->
+                    <div id="growth-result" class="growth-result" style="display: none;">
+                        <h3>📈 生长发育分析</h3>
+                        <div id="growth-content"></div>
+                        <button id="growth-restart-btn" class="btn btn-primary">重新检查</button>
+                        <button id="growth-home-btn" class="btn btn-secondary">返回首页</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>💕 每个宝宝都是独特的，这些建议仅供参考</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
